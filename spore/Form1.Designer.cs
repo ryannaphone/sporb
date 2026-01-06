@@ -39,6 +39,12 @@
             speedUpButton = new Button();
             speedDownButton = new Button();
             button6 = new Button();
+            checkboxCustomData = new CheckBox();
+            textBox1 = new TextBox();
+            label4 = new Label();
+            label5 = new Label();
+            textBox2 = new TextBox();
+            toolTip1 = new ToolTip(components);
             comboBox1 = new ComboBox();
             label4 = new Label();
             SuspendLayout();
@@ -141,6 +147,53 @@
             button6.UseVisualStyleBackColor = true;
             button6.Click += button6_Click;
             // 
+            // checkboxCustomData
+            // 
+            checkboxCustomData.AutoSize = true;
+            checkboxCustomData.Location = new Point(35, 453);
+            checkboxCustomData.Name = "checkboxCustomData";
+            checkboxCustomData.Size = new Size(289, 36);
+            checkboxCustomData.TabIndex = 13;
+            checkboxCustomData.Text = "Use custom attributes?";
+            toolTip1.SetToolTip(checkboxCustomData, "On: Use attributes below\r\nOff: Use a random built-in");
+            checkboxCustomData.UseVisualStyleBackColor = true;
+            checkboxCustomData.CheckedChanged += checkboxCustomData_CheckedChanged;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(126, 495);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(200, 39);
+            textBox1.TabIndex = 14;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(35, 498);
+            label4.Name = "label4";
+            label4.Size = new Size(78, 32);
+            label4.TabIndex = 15;
+            label4.Text = "Name";
+            label4.Click += label4_Click;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(35, 543);
+            label5.Name = "label5";
+            label5.Size = new Size(77, 32);
+            label5.TabIndex = 16;
+            label5.Text = "Die %";
+            toolTip1.SetToolTip(label5, "An expression giving the death.\r\nUse the `age` variable to get the creature's age.");
+            label5.Click += label5_Click;
+            // 
+            // textBox2
+            // 
+            textBox2.Location = new Point(126, 540);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new Size(200, 39);
+            textBox2.TabIndex = 17;
+            // 
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
@@ -168,6 +221,12 @@
             ClientSize = new Size(1019, 695);
             Controls.Add(label4);
             Controls.Add(comboBox1);
+            ClientSize = new Size(1019, 695);
+            Controls.Add(textBox2);
+            Controls.Add(label5);
+            Controls.Add(label4);
+            Controls.Add(textBox1);
+            Controls.Add(checkboxCustomData);
             Controls.Add(button6);
             Controls.Add(speedDownButton);
             Controls.Add(speedUpButton);
@@ -198,5 +257,11 @@
         private Button button6;
         private ComboBox comboBox1;
         private Label label4;
+        private CheckBox checkboxCustomData;
+        private TextBox textBox1;
+        private Label label4;
+        private Label label5;
+        private TextBox textBox2;
+        private ToolTip toolTip1;
     }
 }
