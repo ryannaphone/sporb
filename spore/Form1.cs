@@ -66,7 +66,7 @@ namespace spore
         private void timer1_Tick(object sender, EventArgs e)
         {
             ageCreatures();
-            label1.Text = creatures.Length.ToString();
+            numCreaturesLabel.Text = creatures.Length.ToString();
             listBox1.Items.Clear(); // remove the list of creatures from the listBox
             for (int i = 0; i < creatures.Length; i++) // for each creature ...
             {
@@ -177,24 +177,24 @@ namespace spore
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (comboBox1.SelectedIndex == 0) { this.creaturesToAdd = 1; }
-            else if (comboBox1.SelectedIndex == 1) { this.creaturesToAdd = 10; }
-            else if (comboBox1.SelectedIndex == 2) { this.creaturesToAdd = 100; }
-            else if (comboBox1.SelectedIndex == 3) { this.creaturesToAdd = 1000; }
-            else if (comboBox1.SelectedIndex == 4) { this.creaturesToAdd = 10000; }
+            if (numCreaturesToAddButton.SelectedIndex == 0) { this.creaturesToAdd = 1; }
+            else if (numCreaturesToAddButton.SelectedIndex == 1) { this.creaturesToAdd = 10; }
+            else if (numCreaturesToAddButton.SelectedIndex == 2) { this.creaturesToAdd = 100; }
+            else if (numCreaturesToAddButton.SelectedIndex == 3) { this.creaturesToAdd = 1000; }
+            else if (numCreaturesToAddButton.SelectedIndex == 4) { this.creaturesToAdd = 10000; }
         }
 
         private void checkboxCustomData_CheckedChanged(object sender, EventArgs e)
         {
             if (checkboxCustomData.Checked)
             {
-                textBox1.Enabled = true;
-                textBox2.Enabled = true;
+                nameTextBox.Enabled = true;
+                deathChanceTextBox.Enabled = true;
             }
             else
             {
-                textBox1.Enabled = false;
-                textBox2.Enabled = false;
+                nameTextBox.Enabled = false;
+                deathChanceTextBox.Enabled = false;
             }
         }
 
