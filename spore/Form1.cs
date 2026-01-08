@@ -11,7 +11,7 @@ namespace spore
             timer1.Start(); // start our timer
         }
 
-        private void button1_Click(object sender, EventArgs e) // this method gets called when we click our button
+        private void addCreaturesButton_Click(object sender, EventArgs e) // this method gets called when we click our button
         {
             for (int i = 0; i < creaturesToAdd; i++)
             {
@@ -150,7 +150,7 @@ namespace spore
             if (timer1.Interval + 100 < 5000) timer1.Interval += 100;
         }
 
-        private void button6_Click(object sender, EventArgs e)
+        private void pauseButton_Click(object sender, EventArgs e)
         {
             if (timer1.Enabled)
             {
@@ -177,11 +177,11 @@ namespace spore
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (numCreaturesToAddButton.SelectedIndex == 0) { this.creaturesToAdd = 1; }
-            else if (numCreaturesToAddButton.SelectedIndex == 1) { this.creaturesToAdd = 10; }
-            else if (numCreaturesToAddButton.SelectedIndex == 2) { this.creaturesToAdd = 100; }
-            else if (numCreaturesToAddButton.SelectedIndex == 3) { this.creaturesToAdd = 1000; }
-            else if (numCreaturesToAddButton.SelectedIndex == 4) { this.creaturesToAdd = 10000; }
+            if (numCreaturesToAddDropdown.SelectedIndex == 0) { this.creaturesToAdd = 1; }
+            else if (numCreaturesToAddDropdown.SelectedIndex == 1) { this.creaturesToAdd = 10; }
+            else if (numCreaturesToAddDropdown.SelectedIndex == 2) { this.creaturesToAdd = 100; }
+            else if (numCreaturesToAddDropdown.SelectedIndex == 3) { this.creaturesToAdd = 1000; }
+            else if (numCreaturesToAddDropdown.SelectedIndex == 4) { this.creaturesToAdd = 10000; }
         }
 
         private void checkboxCustomData_CheckedChanged(object sender, EventArgs e)

@@ -45,7 +45,7 @@
             deathChanceLabel = new Label();
             deathChanceTextBox = new TextBox();
             toolTip1 = new ToolTip(components);
-            numCreaturesToAddButton = new ComboBox();
+            numCreaturesToAddDropdown = new ComboBox();
             label6 = new Label();
             SuspendLayout();
             // 
@@ -58,7 +58,7 @@
             addCreaturesButton.TabIndex = 0;
             addCreaturesButton.Text = "Add";
             addCreaturesButton.UseVisualStyleBackColor = true;
-            addCreaturesButton.Click += button1_Click;
+            addCreaturesButton.Click += addCreaturesButton_Click;
             // 
             // numCreaturesLabel
             // 
@@ -145,7 +145,7 @@
             pauseButton.TabIndex = 12;
             pauseButton.Text = "Pause";
             pauseButton.UseVisualStyleBackColor = true;
-            pauseButton.Click += button6_Click;
+            pauseButton.Click += pauseButton_Click;
             // 
             // checkboxCustomData
             // 
@@ -194,16 +194,16 @@
             deathChanceTextBox.Size = new Size(200, 39);
             deathChanceTextBox.TabIndex = 17;
             // 
-            // numCreaturesToAddButton
+            // numCreaturesToAddDropdown
             // 
-            numCreaturesToAddButton.FormattingEnabled = true;
-            numCreaturesToAddButton.Items.AddRange(new object[] { "1", "10", "100", "1000", "10000" });
-            numCreaturesToAddButton.Location = new Point(121, 150);
-            numCreaturesToAddButton.Name = "numCreaturesToAddButton";
-            numCreaturesToAddButton.Size = new Size(111, 40);
-            numCreaturesToAddButton.TabIndex = 13;
-            numCreaturesToAddButton.Text = "1";
-            numCreaturesToAddButton.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            numCreaturesToAddDropdown.FormattingEnabled = true;
+            numCreaturesToAddDropdown.Items.AddRange(new object[] { "1", "10", "100", "1000", "10000" });
+            numCreaturesToAddDropdown.Location = new Point(121, 150);
+            numCreaturesToAddDropdown.Name = "numCreaturesToAddDropdown";
+            numCreaturesToAddDropdown.Size = new Size(111, 40);
+            numCreaturesToAddDropdown.TabIndex = 13;
+            numCreaturesToAddDropdown.Text = "1";
+            numCreaturesToAddDropdown.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // label6
             // 
@@ -220,7 +220,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1019, 695);
             Controls.Add(nameLabel);
-            Controls.Add(numCreaturesToAddButton);
+            Controls.Add(numCreaturesToAddDropdown);
             Controls.Add(deathChanceTextBox);
             Controls.Add(deathChanceLabel);
             Controls.Add(label6);
@@ -254,7 +254,7 @@
         private Button speedUpButton;
         private Button speedDownButton;
         private Button pauseButton;
-        private ComboBox numCreaturesToAddButton;
+        private ComboBox numCreaturesToAddDropdown;
         private Label nameLabel;
         private CheckBox checkboxCustomData;
         private TextBox nameTextBox;
