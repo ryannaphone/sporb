@@ -8,6 +8,7 @@ namespace spore
         public Form1()
         {
             InitializeComponent(); // create our window elements and stuff
+            checkboxCustomData_CheckedChanged(null, null);
             timer1.Start(); // start our timer
         }
 
@@ -15,7 +16,7 @@ namespace spore
         {
             for (int i = 0; i < creaturesToAdd; i++)
             {
-                creatures = extendCreatures(creatures, randomCreature()); // adds a new creature to our creatures array
+                creatures = extendCreatures(creatures, createCreature()); // adds a new creature to our creatures array
             }
         }
 
@@ -91,6 +92,23 @@ namespace spore
                     }
 
                 }
+            }
+        }
+
+        public Creature createCreature()
+        {
+            if (checkboxCustomData.Checked)
+            {
+                string deathChance = deathChanceTextBox.Text;
+                return new Creature(
+                    nameTextBox.Text,
+                    Double.Parse(birthRateTextBox.Text),
+                    (age) => Double.Parse(deathChance) // todo: make it able to be an actual expression
+                );
+            }
+            else
+            {
+                return randomCreature();
             }
         }
 
@@ -189,17 +207,15 @@ namespace spore
             if (checkboxCustomData.Checked)
             {
                 nameTextBox.Enabled = true;
+                birthRateTextBox.Enabled = true;
                 deathChanceTextBox.Enabled = true;
             }
             else
             {
                 nameTextBox.Enabled = false;
+                birthRateTextBox.Enabled = false;
                 deathChanceTextBox.Enabled = false;
             }
         }
-
-        private void label4_Click(object sender, EventArgs e) { }
-
-        private void label5_Click(object sender, EventArgs e) { }
     }
 }

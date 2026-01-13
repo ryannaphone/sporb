@@ -45,8 +45,10 @@
             deathChanceLabel = new Label();
             deathChanceTextBox = new TextBox();
             toolTip1 = new ToolTip(components);
+            birthRateTextBox = new TextBox();
             numCreaturesToAddDropdown = new ComboBox();
             label6 = new Label();
+            birthRateLabel = new Label();
             SuspendLayout();
             // 
             // addCreaturesButton
@@ -161,10 +163,11 @@
             // 
             // nameTextBox
             // 
-            nameTextBox.Location = new Point(126, 495);
+            nameTextBox.Location = new Point(146, 495);
             nameTextBox.Name = "nameTextBox";
-            nameTextBox.Size = new Size(200, 39);
+            nameTextBox.Size = new Size(180, 39);
             nameTextBox.TabIndex = 14;
+            toolTip1.SetToolTip(nameTextBox, "The creature's name");
             // 
             // nameLabel
             // 
@@ -174,25 +177,32 @@
             nameLabel.Size = new Size(78, 32);
             nameLabel.TabIndex = 15;
             nameLabel.Text = "Name";
-            nameLabel.Click += label4_Click;
             // 
             // deathChanceLabel
             // 
             deathChanceLabel.AutoSize = true;
-            deathChanceLabel.Location = new Point(35, 543);
+            deathChanceLabel.Location = new Point(35, 588);
             deathChanceLabel.Name = "deathChanceLabel";
-            deathChanceLabel.Size = new Size(77, 32);
+            deathChanceLabel.Size = new Size(105, 32);
             deathChanceLabel.TabIndex = 16;
-            deathChanceLabel.Text = "Die %";
-            toolTip1.SetToolTip(deathChanceLabel, "An expression giving the death.\r\nUse the `age` variable to get the creature's age.");
-            deathChanceLabel.Click += label5_Click;
+            deathChanceLabel.Text = "Death %";
+            toolTip1.SetToolTip(deathChanceLabel, "\r\n");
             // 
             // deathChanceTextBox
             // 
-            deathChanceTextBox.Location = new Point(126, 540);
+            deathChanceTextBox.Location = new Point(146, 585);
             deathChanceTextBox.Name = "deathChanceTextBox";
-            deathChanceTextBox.Size = new Size(200, 39);
+            deathChanceTextBox.Size = new Size(180, 39);
             deathChanceTextBox.TabIndex = 17;
+            toolTip1.SetToolTip(deathChanceTextBox, "An expression giving the chance of death.\r\nUse the `age` variable to get the creature's age.");
+            // 
+            // birthRateTextBox
+            // 
+            birthRateTextBox.Location = new Point(146, 540);
+            birthRateTextBox.Name = "birthRateTextBox";
+            birthRateTextBox.Size = new Size(180, 39);
+            birthRateTextBox.TabIndex = 18;
+            toolTip1.SetToolTip(birthRateTextBox, "Birth rate, currently unused");
             // 
             // numCreaturesToAddDropdown
             // 
@@ -214,11 +224,22 @@
             label6.TabIndex = 14;
             label6.Text = "creature(s)";
             // 
+            // birthRateLabel
+            // 
+            birthRateLabel.AutoSize = true;
+            birthRateLabel.Location = new Point(34, 543);
+            birthRateLabel.Name = "birthRateLabel";
+            birthRateLabel.Size = new Size(91, 32);
+            birthRateLabel.TabIndex = 19;
+            birthRateLabel.Text = "Birth %";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1019, 695);
+            Controls.Add(birthRateLabel);
+            Controls.Add(birthRateTextBox);
             Controls.Add(nameLabel);
             Controls.Add(numCreaturesToAddDropdown);
             Controls.Add(deathChanceTextBox);
@@ -262,5 +283,7 @@
         private Label deathChanceLabel;
         private TextBox deathChanceTextBox;
         private ToolTip toolTip1;
+        private TextBox birthRateTextBox;
+        private Label birthRateLabel;
     }
 }
