@@ -3,7 +3,6 @@ namespace spore
     public partial class Form1 : Form
     {
         Creature[] creatures = new Creature[0]; // declare our creature arrary, we will use it later
-        public int year = 1;
         public Form1()
         {
             InitializeComponent(); // create our window elements and stuff
@@ -68,8 +67,7 @@ namespace spore
             {
                 listBox1.Items.Add(creatures[i].ToString()); // ... add the toString to the listBox
             }
-            yearLabel.Text = year.ToString();
-            year++;
+
 
         }
 
@@ -80,14 +78,49 @@ namespace spore
             {
                 for (int i = 0; i < creatures.Length; i++) // go through each creature using a for loop
                 {
-                    creatures[i].age++;
+                    double randomDoub3 = r.NextDouble(); // create a random double
+                    if (randomDoub3 < creatures[i].deathChangeChance*0.75) // if the random double is greater than the deathRate of our creature...
+                    {
+                        //label1.Text = "Creature destroyed " + randomDoub.ToString(); // this was for debugging >:{
+                        creatures[i].deathRate -= creatures[i].deathChangeChange;  // Flesh waxes
+                    }
+                    if (randomDoub3 > creatures[i].deathChangeChance*1.25)
+                    {
+                        creatures[i].deathRate += creatures[i].deathChangeChange; //Flesh wanes
+                    }
+
+                    double randomDoub2 = r.NextDouble(); // create a random double
+                    if (randomDoub2 < creatures[i].birthRate) // if the random double is greater than the deathRate of our creature...
+                    {
+                        //label1.Text = "Creature destroyed " + randomDoub.ToString(); // this was for debugging >:{
+                        creatures = extendCreatures(creatures, randomCreature());  // life reforms, it constitues new being.
+                    }
+                    int randomIntelligence = r.Next(1, 11);
+                    if (randomIntelligence > creatures[i].fame)
+                    {
+                        creatures[i].fame -= creatures[i].fameChange;
+                    }
+                    if (randomIntelligence < creatures[i].fame && creatures[i].fame < 36)
+                    {
+                        creatures[i].fame += creatures[i].fameChange;
+                    }
+
+
+
                     double randomDoub = r.NextDouble(); // create a random double
-                    if (willCreatureDie(creatures[i])) // if the random double is greater than the deathRate of our creature...
+                    if (creatures[i].fame < 3||randomDoub < creatures[i].deathRate)  // if the random double is less than the deathRate of our creature...
                     {
                         //label1.Text = "Creature destroyed " + randomDoub.ToString(); // this was for debugging >:{
                         creatures = removeCreatures(creatures, i); // the creature dies.
-                    }
+                        for (int j = 0; j < creatures.Length; j++) // go through each creature using a for loop
+                        { if (creatures[j].scavenging == true){
+                                creatures[j].deathRate -= creatures[j].deathChangeChange;
 
+                            }
+                        }
+
+                    }
+                    
                 }
             }
         }
@@ -96,115 +129,77 @@ namespace spore
         {
 
             Random rand = new Random();
-            int r = rand.Next(100); // create a random integer
+            int r = rand.Next(10); // create a random integer
             String name; // we need a name for our random creature
             double deathRate; // and a death rate for our creature
-            double birthRate = 1; // we haven't implemented our birth rate yet, so lets just put it to 1
+            double birthRate; // we haven't implemented our birth rate yet, so lets just put it to 1
+            double deathChangeChange;
+            double deathChangeChance;
+            int fame;
+            int fameChange;
+            bool scavenging;
             switch (r) // lets handle each instance of r with a switch case 
             {
                 case 0: // if r is 0, lets do this
                     name = "Jim"; // in case 0, this creature will be named Jim
-                    deathRate = rand.NextDouble(); // the death rate will be random
+                    deathRate = rand.NextDouble(); // everything will be random
+                    birthRate = rand.NextDouble();
+                    deathChangeChange = rand.NextDouble();
+                    deathChangeChance = rand.NextDouble();
+                    fame = rand.Next(1, 21);
+                    fameChange = rand.Next(1, 5);
+                    scavenging = false;
+
                     break; // this 'break' statement causes us to skip past the other cases and finish the rest method
 
                 case 1: // if r is 1, lets do this
-                    name = "Etta"; // in case 1, this creature will be named Etta
-                    deathRate = 0.123; // this creature will have a death rate of 0.123
+                    name = "Plague Beast"; // in case 1, this creature will be a plague beast
+                    deathRate = 0.5; // this creature will have a death rate of 0.123
+                    birthRate = 0;
+                    deathChangeChance = 0.01;
+                    deathChangeChange = 0.5;
+                    fame = rand.Next(1,5);
+                    fameChange = 1;
+                    scavenging = true;
+
                     break;
                 case 2: // if r is 2, lets do this
-                    name = "bell"; // this creature will be named bell
+                    name = "Jelformen"; // this creature will be a slime
                     deathRate = 0.22; // all bell's will have a death rate of 0.22
+                    birthRate = 0.2;
+                    deathChangeChange = 0.2;
+                    deathChangeChance = 0.3;
+                    fame = rand.Next(1, 11);
+                    fameChange = 1;
+                    scavenging = false;
                     break;
                 case 3: // if r is 3, lets do this
-                    name = "Gandalf"; // This creature is called Gandalf
+                    name = "Stunnmaan"; // This creature is a stoneman
                     deathRate = 0.001; // Gandalf is special
-                    break;
-
-                case 4:
-                    name = "Finn";
-                    deathRate = rand.NextDouble() / 2;
+                    birthRate = 0.001;
+                    deathChangeChange = 0.001;
+                    deathChangeChance = 0.001;
+                    fame = rand.Next(1, 11);
+                    fameChange = 1;
+                    scavenging = false;
                     break;
                 default: // this will be the default case
                          // (So this is the case where r is not handled by another case, in other words, when r is a number other than 0, 1, 2, or 3)
-                    name = "Barry";  // default creatures will be named Barry;
-                    deathRate = 0.1; // Default Barrys will have a default death rate of 0.1
+                    name = "Human";  // default creatures will be humans;
+                    deathRate = 0.1; // Default Humans will have a default death rate of 0.1
+                    birthRate = 0.1;
+                    deathChangeChance = 0.1;
+                    deathChangeChange = 0.01;
+                    fame = rand.Next(1, 11);
+                    fameChange = 1;
+                    scavenging = false;
                     break;
             }
 
 
-            Creature c = new Creature(name, birthRate, deathRate); // now we actually create our creature with the values we picked above
+            Creature c = new Creature(name, birthRate, deathRate, deathChangeChange, deathChangeChance,fame,fameChange, scavenging); // now we actually create our creature with the values we picked above
             c.ToString(); // this statement was used for debugging.
             return c; // return the finished random creature so we can use it
-        }
-
-        private void speedUpButton_Click(object sender, EventArgs e)
-        {
-            if (timer1.Interval - 100 > 0) timer1.Interval -= 100;
-            else if (timer1.Interval - 10 > 0) timer1.Interval -= 10;
-        }
-
-        private void speedDownButton_Click(object sender, EventArgs e)
-        {
-            if (timer1.Interval + 100 < 5000) timer1.Interval += 100;
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            for (int i = 0; i < 10; i++)
-            {
-                creatures = extendCreatures(creatures, randomCreature()); // adds a new creature to our creatures array
-            }
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            for (int i = 0; i < 100; i++)
-            {
-                creatures = extendCreatures(creatures, randomCreature()); // adds a new creature to our creatures array
-            }
-        }
-
-        private void button4_Click(object sender, EventArgs e)
-        {
-            for (int i = 0; i < 1000; i++)
-            {
-                creatures = extendCreatures(creatures, randomCreature()); // adds a new creature to our creatures array
-            }
-        }
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-            for (int i = 0; i < 10000; i++)
-            {
-                creatures = extendCreatures(creatures, randomCreature()); // adds a new creature to our creatures array
-            }
-        }
-
-        private void button6_Click(object sender, EventArgs e)
-        {
-            if (timer1.Enabled)
-            {
-                timer1.Stop();
-            } else
-            {
-                timer1.Start();
-            }
-        }
-
-        public Boolean willCreatureDie(Creature c)
-        {
-            Random r = new Random();
-            double randomDoub = r.NextDouble(); // create a random double
-            for (int i = 0; i < c.age; i++) 
-            { 
-                if (randomDoub < c.deathRate) // if the random double is greater than the deathRate of our creature...
-                {
-                    //label1.Text = "Creature destroyed " + randomDoub.ToString(); // this was for debugging >:{
-                    return true; // the creature dies.
-                }
-            }
-
-            return false;
         }
     }
 }
