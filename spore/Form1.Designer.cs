@@ -32,10 +32,10 @@
             addCreaturesButton = new Button();
             numCreaturesLabel = new Label();
             timer1 = new System.Windows.Forms.Timer(components);
-            listBox1 = new ListBox();
+            creaturesListBox = new ListBox();
             creaturesLabel = new Label();
-            label3 = new Label();
-            yearLabel = new Label();
+            yearsLabel = new Label();
+            numYearsLabel = new Label();
             speedUpButton = new Button();
             speedDownButton = new Button();
             pauseButton = new Button();
@@ -47,7 +47,7 @@
             toolTip1 = new ToolTip(components);
             birthRateTextBox = new TextBox();
             numCreaturesToAddDropdown = new ComboBox();
-            label6 = new Label();
+            addCreaturesLabel = new Label();
             birthRateLabel = new Label();
             SuspendLayout();
             // 
@@ -77,14 +77,14 @@
             timer1.Interval = 500;
             timer1.Tick += timer1_Tick;
             // 
-            // listBox1
+            // creaturesListBox
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(373, 9);
-            listBox1.Margin = new Padding(2);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(641, 676);
-            listBox1.TabIndex = 2;
+            creaturesListBox.FormattingEnabled = true;
+            creaturesListBox.Location = new Point(373, 9);
+            creaturesListBox.Margin = new Padding(2);
+            creaturesListBox.Name = "creaturesListBox";
+            creaturesListBox.Size = new Size(641, 676);
+            creaturesListBox.TabIndex = 2;
             // 
             // creaturesLabel
             // 
@@ -96,25 +96,25 @@
             creaturesLabel.TabIndex = 3;
             creaturesLabel.Text = "creatures";
             // 
-            // label3
+            // yearsLabel
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(20, 15);
-            label3.Margin = new Padding(2, 0, 2, 0);
-            label3.Name = "label3";
-            label3.Size = new Size(58, 32);
-            label3.TabIndex = 4;
-            label3.Text = "Year";
+            yearsLabel.AutoSize = true;
+            yearsLabel.Location = new Point(20, 15);
+            yearsLabel.Margin = new Padding(2, 0, 2, 0);
+            yearsLabel.Name = "yearsLabel";
+            yearsLabel.Size = new Size(58, 32);
+            yearsLabel.TabIndex = 4;
+            yearsLabel.Text = "Year";
             // 
-            // yearLabel
+            // numYearsLabel
             // 
-            yearLabel.AutoSize = true;
-            yearLabel.Location = new Point(79, 15);
-            yearLabel.Margin = new Padding(2, 0, 2, 0);
-            yearLabel.Name = "yearLabel";
-            yearLabel.Size = new Size(37, 32);
-            yearLabel.TabIndex = 5;
-            yearLabel.Text = "-1";
+            numYearsLabel.AutoSize = true;
+            numYearsLabel.Location = new Point(79, 15);
+            numYearsLabel.Margin = new Padding(2, 0, 2, 0);
+            numYearsLabel.Name = "numYearsLabel";
+            numYearsLabel.Size = new Size(37, 32);
+            numYearsLabel.TabIndex = 5;
+            numYearsLabel.Text = "-1";
             // 
             // speedUpButton
             // 
@@ -215,14 +215,14 @@
             numCreaturesToAddDropdown.Text = "1";
             numCreaturesToAddDropdown.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
-            // label6
+            // addCreaturesLabel
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(238, 153);
-            label6.Name = "label6";
-            label6.Size = new Size(125, 32);
-            label6.TabIndex = 14;
-            label6.Text = "creature(s)";
+            addCreaturesLabel.AutoSize = true;
+            addCreaturesLabel.Location = new Point(238, 153);
+            addCreaturesLabel.Name = "addCreaturesLabel";
+            addCreaturesLabel.Size = new Size(125, 32);
+            addCreaturesLabel.TabIndex = 14;
+            addCreaturesLabel.Text = "creature(s)";
             // 
             // birthRateLabel
             // 
@@ -244,21 +244,22 @@
             Controls.Add(numCreaturesToAddDropdown);
             Controls.Add(deathChanceTextBox);
             Controls.Add(deathChanceLabel);
-            Controls.Add(label6);
+            Controls.Add(addCreaturesLabel);
             Controls.Add(nameTextBox);
             Controls.Add(checkboxCustomData);
             Controls.Add(pauseButton);
             Controls.Add(speedDownButton);
             Controls.Add(speedUpButton);
-            Controls.Add(yearLabel);
-            Controls.Add(label3);
+            Controls.Add(numYearsLabel);
+            Controls.Add(yearsLabel);
             Controls.Add(creaturesLabel);
-            Controls.Add(listBox1);
+            Controls.Add(creaturesListBox);
             Controls.Add(numCreaturesLabel);
             Controls.Add(addCreaturesButton);
             Margin = new Padding(2);
             Name = "Form1";
             Text = "Form1";
+            Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -268,10 +269,10 @@
         private Button addCreaturesButton;
         private Label numCreaturesLabel;
         private System.Windows.Forms.Timer timer1;
-        private ListBox listBox1;
+        private ListBox creaturesListBox;
         private Label creaturesLabel;
-        private Label label3;
-        private Label yearLabel;
+        private Label yearsLabel;
+        private Label numYearsLabel;
         private Button speedUpButton;
         private Button speedDownButton;
         private Button pauseButton;
@@ -279,7 +280,7 @@
         private Label nameLabel;
         private CheckBox checkboxCustomData;
         private TextBox nameTextBox;
-        private Label label6;
+        private Label addCreaturesLabel;
         private Label deathChanceLabel;
         private TextBox deathChanceTextBox;
         private ToolTip toolTip1;

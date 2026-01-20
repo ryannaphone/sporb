@@ -68,12 +68,12 @@ namespace spore
         {
             ageCreatures();
             numCreaturesLabel.Text = creatures.Length.ToString();
-            listBox1.Items.Clear(); // remove the list of creatures from the listBox
+            creaturesListBox.Items.Clear(); // remove the list of creatures from the listBox
             for (int i = 0; i < creatures.Length; i++) // for each creature ...
             {
-                listBox1.Items.Add(creatures[i].ToString()); // ... add the toString to the listBox
+                creaturesListBox.Items.Add(creatures[i].ToString()); // ... add the toString to the listBox
             }
-            yearLabel.Text = year.ToString();
+            numYearsLabel.Text = year.ToString();
             year++;
 
         }
